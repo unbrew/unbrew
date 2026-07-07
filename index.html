@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1c1d21" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <title>unbrew</title>
+  </head>
+  <body>
+    <main class="splash" aria-label="unbrew">
+      <img class="splash__logo" src="/unbrew-icon.svg" alt="" />
+      <h1>unbrew</h1>
+      <p class="splash__tagline">Decompile any JAR back to readable Java.</p>
+      <button class="splash__open" type="button">
+        Open a JAR&hellip;
+        <kbd>Ctrl O</kbd>
+      </button>
+      <p class="splash__hint">or drop a file anywhere in this window</p>
+    </main>
+    <footer class="splash-footer">unbrew v1.0.0 &middot; open source</footer>
+    <script type="module" src="/src/renderer.ts"></script>
+  </body>
+</html>

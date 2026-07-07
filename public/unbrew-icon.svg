@@ -1,0 +1,74 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ubBg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1024">
+      <stop offset="0" stop-color="#3bd89b" />
+      <stop offset="0.55" stop-color="#25b17d" />
+      <stop offset="1" stop-color="#178a5e" />
+    </linearGradient>
+    <radialGradient id="ubGlow" gradientUnits="userSpaceOnUse" cx="512" cy="120" r="620">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.2" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ubVig" gradientUnits="userSpaceOnUse" x1="0" y1="700" x2="0" y2="1024">
+      <stop offset="0" stop-color="#0b3f2c" stop-opacity="0" />
+      <stop offset="1" stop-color="#0b3f2c" stop-opacity="0.22" />
+    </linearGradient>
+    <radialGradient id="ubCupRad" gradientUnits="userSpaceOnUse" cx="410" cy="470" r="440">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.7" stop-color="#f2f7f3" />
+      <stop offset="1" stop-color="#d7e7de" />
+    </radialGradient>
+    <filter id="ubSh" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="10" stdDeviation="11" flood-color="#093826" flood-opacity="0.3" />
+    </filter>
+    <filter id="ubBlur10" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="10" />
+    </filter>
+    <filter id="ubBlurM" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="12" />
+    </filter>
+    <filter id="ubBlurS" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="26" />
+    </filter>
+    <clipPath id="ubClip">
+      <path d="M320 442 h360 v136 a180 180 0 0 1 -360 0 z" />
+    </clipPath>
+  </defs>
+
+  <rect width="1024" height="1024" rx="232" fill="url(#ubBg)" />
+  <rect width="1024" height="1024" rx="232" fill="url(#ubGlow)" />
+  <rect width="1024" height="1024" rx="232" fill="url(#ubVig)" />
+  <rect x="4" y="4" width="1016" height="1016" rx="228" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.28" />
+  <rect x="9" y="9" width="1006" height="1006" rx="223" fill="none" stroke="#052e1e" stroke-width="4" opacity="0.3" />
+
+  <ellipse cx="512" cy="784" rx="238" ry="28" fill="#07301f" opacity="0.5" filter="url(#ubBlurM)" />
+  <ellipse cx="512" cy="768" rx="150" ry="14" fill="#07301f" opacity="0.4" filter="url(#ubBlurM)" />
+
+  <g filter="url(#ubSh)">
+    <g stroke="#ffffff" stroke-width="34" stroke-linecap="round" fill="none" filter="url(#ubBlur10)" opacity="0.4">
+      <path d="M500 258 C 476 294 524 316 500 354" />
+    </g>
+    <g stroke="#ffffff" stroke-width="34" stroke-linecap="round" fill="none">
+      <path d="M418 300 C 394 336 442 358 418 396" opacity="0.66" />
+      <path d="M500 258 C 476 294 524 316 500 354" opacity="0.95" />
+      <path d="M582 300 C 558 336 606 358 582 396" opacity="0.66" />
+    </g>
+    <circle cx="714" cy="568" r="84" fill="none" stroke="#07301f" stroke-width="48" opacity="0.22" filter="url(#ubBlurM)" />
+    <circle cx="714" cy="552" r="84" fill="none" stroke="url(#ubCupRad)" stroke-width="48" />
+    <path d="M320 442 h360 v136 a180 180 0 0 1 -360 0 z" fill="url(#ubCupRad)" />
+    <g clip-path="url(#ubClip)">
+      <ellipse cx="415" cy="510" rx="140" ry="60" fill="#ffffff" opacity="0.8" filter="url(#ubBlurS)" />
+      <ellipse cx="500" cy="768" rx="215" ry="92" fill="#9dbfae" opacity="0.55" filter="url(#ubBlurS)" />
+      <ellipse cx="664" cy="640" rx="110" ry="170" fill="#b9d2c4" opacity="0.5" filter="url(#ubBlurS)" />
+      <rect x="350" y="490" width="18" height="130" rx="9" fill="#ffffff" opacity="0.9" />
+    </g>
+    <ellipse cx="500" cy="466" rx="152" ry="28" fill="#0c5b3e" />
+    <ellipse cx="500" cy="466" rx="152" ry="28" fill="none" stroke="#ffffff" stroke-width="9" opacity="0.95" />
+    <ellipse cx="500" cy="466" rx="112" ry="17" fill="none" stroke="#ffffff" stroke-width="5" opacity="0.22" />
+    <g stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.95">
+      <path d="M452 456 L430 466 L452 476" />
+      <path d="M512 452 L488 480" />
+      <path d="M548 456 L570 466 L548 476" />
+    </g>
+  </g>
+</svg>
