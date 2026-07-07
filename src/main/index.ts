@@ -1,21 +1,28 @@
 import { app, BrowserWindow } from 'electron';
 import path from 'node:path';
 import started from 'electron-squirrel-startup';
+import { registerIpcHandlers } from './ipc';
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (started) {
   app.quit();
 }
 
+if (!app.isPackaged) {
+  app.commandLine.appendSwitch('remote-debugging-port', '9223');
+}
+
 const createWindow = () => {
   // Create the browser window.
   const mainWindow = new BrowserWindow({
-    width: 960,
-    height: 640,
+    width: 1100,
+    height: 720,
     minWidth: 720,
-    minHeight: 480,
+    minHeight: 520,
     title: 'unbrew',
     backgroundColor: '#1c1d21',
+    frame: false,
+    icon: path.join(app.getAppPath(), 'assets', 'icon.png'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
     },
@@ -30,6 +37,8 @@ const createWindow = () => {
     );
   }
 };
+
+registerIpcHandlers();
 
 // This method will be called when Electron has finished
 // initialization and is ready to create browser windows.
@@ -52,6 +61,3 @@ app.on('activate', () => {
     createWindow();
   }
 });
-
-// In this file you can include the rest of your app's specific main process
-// code. You can also put them in separate files and import them here.

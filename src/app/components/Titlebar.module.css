@@ -1,0 +1,62 @@
+.titlebar {
+  height: 46px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  background: var(--titlebar);
+  border-bottom: 1px solid var(--border);
+  -webkit-app-region: drag;
+}
+
+.lights {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  -webkit-app-region: no-drag;
+}
+
+.light {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 0;
+}
+
+.close {
+  background: #ff5f57;
+}
+
+.min {
+  background: #febc2e;
+}
+
+.max {
+  background: #28c840;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  -webkit-app-region: no-drag;
+}
+
+.iconBtn {
+  font-size: 18px;
+  padding: 6px;
+  border-radius: 7px;
+  cursor: pointer;
+  color: var(--mute);
+  background: transparent;
+}
+
+.on {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}

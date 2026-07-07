@@ -90,3 +90,9 @@ typings/
 
 # Electron-Forge
 out/
+
+# JetBrains IDEs
+.idea/
+
+# Design handoff prototypes (kept local, not part of the product)
+design/
