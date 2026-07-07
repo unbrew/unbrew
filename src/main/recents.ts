@@ -24,13 +24,14 @@ export const clearRecents = () => {
   saveRecents([]);
 };
 
-export const recordRecent = (filePath: string) => {
+export const recordRecent = (filePath: string, classCount?: number) => {
   const recents = loadRecents().filter((r) => r.path !== filePath);
 
   recents.unshift({
     path: filePath,
     name: path.basename(filePath),
     openedAt: Date.now(),
+    classCount,
   });
 
   saveRecents(recents.slice(0, MAX_RECENTS));

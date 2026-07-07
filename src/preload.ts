@@ -1,5 +1,14 @@
 import { contextBridge, ipcRenderer, webUtils } from 'electron';
-import type { RecentArtifact, WindowControlAction } from './shared/ipc';
+import type {
+  ArtifactInfo,
+  DecompileResult,
+  EngineId,
+  EngineInfo,
+  LocateJavaResult,
+  RecentArtifact,
+  RetryJavaResult,
+  WindowControlAction,
+} from './shared/ipc';
 import { IPC } from './shared/ipc';
 
 const api = {
@@ -37,6 +46,86 @@ const api = {
    * @returns the absolute filesystem path backing the dropped file.
    */
   getPathForFile: (file: File): string => webUtils.getPathForFile(file),
+
+  /**
+   * Returns the currently open artifact (path, name, class list), or
+   * `null` when nothing has been opened this session.
+   */
+  getOpenArtifact: (): Promise<ArtifactInfo | null> =>
+    ipcRenderer.invoke(IPC.GetOpenArtifact),
+
+  /**
+   * Lists the fully qualified names of all top-level classes in the open
+   * artifact, sorted alphabetically. Empty when no artifact is open.
+   */
+  listClasses: (): Promise<string[]> => ipcRenderer.invoke(IPC.ListClasses),
+
+  /**
+   * Decompiles one class of the open artifact with the active engine.
+   *
+   * Results are cached per engine, so repeat calls for the same class are
+   * instant (`fromCache: true`). Rejects when no artifact is open, the
+   * engine jar is missing, or no Java runtime could be found.
+   *
+   * @param className fully qualified class name, e.g. `"com.example.Foo"`.
+   * @returns the decompiled source plus engine and timing metadata.
+   */
+  decompileClass: (className: string): Promise<DecompileResult> =>
+    ipcRenderer.invoke(IPC.DecompileClass, className),
+
+  /**
+   * Produces a javap-style bytecode disassembly (`javap -c -p`) of one
+   * class of the open artifact.
+   *
+   * Rejects when no artifact is open or when only a JRE (no javap) is
+   * installed.
+   *
+   * @param className fully qualified class name, e.g. `"com.example.Foo"`.
+   * @returns the raw javap output.
+   */
+  disassembleClass: (className: string): Promise<string> =>
+    ipcRenderer.invoke(IPC.DisassembleClass, className),
+
+  /**
+   * Lists the bundled decompiler engines with their versions and
+   * availability, plus which one is currently active.
+   */
+  getEngines: (): Promise<{ engines: EngineInfo[]; active: EngineId }> =>
+    ipcRenderer.invoke(IPC.GetEngines),
+
+  /**
+   * Switches the active decompiler engine. The engine's cache is cleared,
+   * so subsequent {@link decompileClass} calls re-decompile fresh.
+   *
+   * @param engineId `'cfr'`, `'procyon'`, or `'fernflower'`.
+   */
+  setEngine: (engineId: EngineId): Promise<void> =>
+    ipcRenderer.invoke(IPC.SetEngine, engineId),
+
+  /**
+   * Opens the native file picker for the user to locate a java launcher,
+   * validates it, and — on success — persists it as the runtime unbrew
+   * uses. Backs the "Locate java…" action of the Java-required modal.
+   *
+   * @returns whether a working launcher was chosen, the pick wasn't java,
+   *          or the picker was dismissed.
+   */
+  locateJava: (): Promise<LocateJavaResult> => ipcRenderer.invoke(IPC.LocateJava),
+
+  /**
+   * Re-runs Java auto-detection, discovering a runtime installed since
+   * the last attempt. Backs the "Try again" action of the Java-required
+   * modal.
+   *
+   * @returns whether a runtime was found this time.
+   */
+  retryJava: (): Promise<RetryJavaResult> => ipcRenderer.invoke(IPC.RetryJava),
+
+  /**
+   * Opens the JDK download page in the user's browser. Backs the "Get a
+   * JDK" action of the Java-required modal.
+   */
+  openJdkDownload: (): Promise<void> => ipcRenderer.invoke(IPC.OpenJdkDownload),
 
   /**
    * Reads the application version from the main process

@@ -96,3 +96,6 @@ out/
 
 # Design handoff prototypes (kept local, not part of the product)
 design/
+
+# Decompiler engine jars (fetched by scripts/fetch-engines.mjs)
+vendor/
